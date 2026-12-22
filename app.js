@@ -64,6 +64,10 @@
     if (h > 0) return h + ':' + pad2(m) + ':' + pad2(s);
     return pad2(m) + ':' + pad2(s);
   }
+  function fmtTimebox(min) {
+    var m = Math.max(0, Math.round(num(min)));
+    return (m < 10 ? '0' + m : '' + m) + ':00';
+  }
   function convertAmount(v, from, to) {
     if (v == null) return v;
     var n = Number(v); if (!isFinite(n)) return v;
@@ -931,8 +935,8 @@
     var curIdx = currentAgendaIndex();
     var curStart = 0, curEnd = 0;
     if (curIdx >= 0) {
-      for (var i = 0; i < curIdx; i++) curStart += Math.max(0, num(state.agenda[i].minutes));
-      curEnd = curStart + Math.max(0, num(state.agenda[curIdx].minutes));
+      for (var i = 0; i < curIdx; i++) curStart += Math.max(0, num(state.agenda[i].minutes)) * 60;
+      curEnd = curStart + Math.max(0, num(state.agenda[curIdx].minutes)) * 60;
     }
     return {
       hourly: hourly, perMin: perMin, perSec: perSec, planned: planned,
@@ -1319,7 +1323,7 @@
     var sub = $('#timerSub'); if (sub) sub.textContent = fill(ui['timer.ofBudget'], { b: fmtMoney(t.perMeeting), p: Math.round(t.pct) });
     var pm = $('#tmPerMin'); if (pm) pm.textContent = fmtMoney(t.perMin);
     var ps = $('#tmPerSec'); if (ps) ps.textContent = fmtMoney(t.perSec);
-    var tp = $('#tmPlanned'); if (tp) tp.textContent = fmtClock(t.planned * 60);
+    var tp = $('#tmPlanned'); if (tp) tp.textContent = fmtTimebox(t.planned);
 
     var fillEl = $('#timerFill');
     if (fillEl) {
@@ -1528,6 +1532,7 @@
     var newCur = currencyOf(l);
     var oldCur = state.currency;
     state.lang = l;
+    state.currency = newCur;
     if (oldCur !== newCur) {
       if (state.samplePreset) {
         applyLang();
@@ -1536,7 +1541,6 @@
       }
       state.avgHourly = convertAmount(state.avgHourly, oldCur, newCur);
       state.roles.forEach(function (r) { r.hourly = convertAmount(r.hourly, oldCur, newCur); });
-      state.currency = newCur;
     }
     applyLang();
     rebuildControls();
