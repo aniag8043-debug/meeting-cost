@@ -53,7 +53,8 @@ A zero-cost, zero-server micro web tool: everything is client-side JavaScript (n
 - **Free tools 01–06**: `prompt-builder` · `habit-tracker` · `weekly-timeblock` · `work-email-builder` · `okr-roadmap` · `subscription-audit`
 - **Gumroad free starters ($0+)**: `monday-reset-meeting-pack` · `2027-90-day-okr-quarterly-review-pack`
 - **Gumroad paid guide 09**: `2027-budget-subscription-audit` — $7 → **$3.50** with `LAUNCH50`
-- **Hub** (`aniag8043-debug.github.io`), **Etsy** (`https://naengsustudio.etsy.com/` only), **Amazon live 2** (`B0HX4DQXVJ` Kindle $7.99 · `B0HX4LBDPH` Paperback $14.99)
+- **Gumroad paid guide 10**: `2027-meeting-decision-os` — 16-page A4 PDF + 3 CSV templates + 5 AI prompts — $7 → **$3.50** with `LAUNCH50`
+- **Hub** (`aniag8043-debug.github.io`), **Etsy** (`https://naengsustudio.etsy.com/` only; `Live · 7` badge, listing `4646254691` $8.90), **Amazon live 2** (`B0HX4DQXVJ` Kindle $7.99 · `B0HX4LBDPH` Paperback $14.99)
 - **`www.` Etsy links 0 occurrences · paid Korean Notion product-id fragment 0 occurrences** — enforced by the publish script.
 - Footer carries the **AI disclosure**.
 
@@ -70,6 +71,7 @@ A zero-cost, zero-server micro web tool: everything is client-side JavaScript (n
 | `app.js` | i18n dictionary (EN/KO), state, totals, timer, sheet rendering, events, JSON/CSV export |
 | `assets/fonts/*.ttf` | EB Garamond · Inter · JetBrains Mono (local, 7 files) |
 | `assets/cover-10-budget-subscription-audit.jpg` | Cover for the featured paid guide 09 |
+| `assets/cover-11-meeting-decision-os.jpg` | Cover for paid guide 10 (Meeting & Decision OS) |
 | `assets/favicon.svg`, `assets/og-image-1200x630.jpg` | Icon + social preview |
 | `build_og.py` | Rebuilds the 1200×630 OG image with Pillow |
 | `publish_meeting_cost.py` | Creates the repo, pushes files with the Git Data API, enables Pages + HTTPS, verifies live |
