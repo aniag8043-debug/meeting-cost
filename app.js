@@ -1570,6 +1570,10 @@
     var dt = new Date();
     return 'meeting-cost-' + dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
   }
+  function localIsoDate() {
+    var dt = new Date();
+    return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+  }
   function buildParticipantRows() {
     var t = calcTotals();
     if (state.mode === 'role') {
@@ -1600,7 +1604,7 @@
       meeting: {
         title: state.meetingTitle,
         facilitator: state.facilitator,
-        date: new Date().toISOString().slice(0, 10)
+        date: localIsoDate()
       },
       setup: {
         mode: state.mode,
@@ -1609,7 +1613,7 @@
         durationMinutes: t.planned,
         recurrence: state.recurrence,
         recurrenceLabel: ui['rec.' + state.recurrence],
-        monthlyFactor: round2(recurrenceFactors(state.recurrence).monthly * 100) / 100,
+        monthlyFactor: Math.round(recurrenceFactors(state.recurrence).monthly * 100) / 100,
         annualFactor: recurrenceFactors(state.recurrence).annual
       },
       totals: {
