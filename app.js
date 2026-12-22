@@ -1174,6 +1174,7 @@
       if (!state.roles.length) {
         h += '<p class="fine-print" style="margin:6px 0 4px;">' + esc(ui['sheet.noRoles']) + '</p>';
       } else {
+        h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.tableHint']) + '</p>';
         h += '<div class="table-scroll"><table class="subtable"><thead><tr>'
           + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
           + '<th scope="col">' + esc(ui['sheet.colRole']) + '</th>'
@@ -1202,6 +1203,7 @@
           + '</tr></tfoot></table></div>';
       }
     } else {
+      h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.tableHint']) + '</p>';
       h += '<div class="table-scroll"><table class="subtable"><thead><tr>'
         + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
         + '<th scope="col">' + esc(ui['sheet.colRole']) + '</th>'
@@ -1235,6 +1237,7 @@
     if (!state.agenda.length) {
       h += '<p class="fine-print" style="margin:6px 0 4px;">' + esc(ui['sheet.agendaEmpty']) + '</p>';
     } else {
+      h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.tableHint']) + '</p>';
       h += '<div class="table-scroll"><table class="subtable"><thead><tr>'
         + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
         + '<th scope="col">' + esc(ui['sheet.colTopic']) + '</th>'
